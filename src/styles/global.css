@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;700&display=swap');
+
+:root {
+  --ink: #14161a;
+  --paper: #f2f0eb;
+  --paper-dim: #b9b7b0;
+  --accent: #ffffff;
+  --rule: #33363d;
+
+  --font-body: 'Lexend Deca', sans-serif;
+
+  --measure: 40rem;
+  --space-unit: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  position: relative;
+  max-width: calc(var(--measure) + 4rem);
+  margin: 0 auto;
+  padding: clamp(4rem, 12vh, 8rem) 2rem clamp(6rem, 16vh, 10rem) 3rem;
+}
+
+main::before {
+  content: '';
+  position: absolute;
+  top: clamp(4rem, 12vh, 8rem);
+  bottom: clamp(6rem, 16vh, 10rem);
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--rule) 20%, var(--rule) 100%);
+  transform-origin: top;
+  transform: scaleY(0);
+  animation: draw-line 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+
+@keyframes draw-line {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.content p {
+  max-width: var(--measure);
+  margin: 0 0 1.75em 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  font-weight: 300;
+  color: var(--paper-dim);
+}
+
+.content p:first-of-type {
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+  margin-bottom: 2.5em;
+  max-width: 22ch;
+}
+
+.content p:last-of-type {
+  margin-bottom: 0;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+a {
+  color: var(--paper);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main::before {
+    animation: none;
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    padding-left: 1.75rem;
+  }
+
+  main::before {
+    display: none;
+  }
+}

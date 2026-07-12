@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from 'astro:content';
+import '../styles/global.css';
+
+const entry = await getEntry('page', 'home');
+const { Content } = await render(entry);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="description" content="Starbriq Studio partners with forward-thinking companies to turn pivotal product ideas into working systems." />
+    <title>Starbriq Studio</title>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <Content />
+        <p class="contact">
+          <a id="contact-email" href="#"></a>
+        </p>
+      </div>
+    </main>
+    <script>
+      const user = 'ekim'.split('').reverse().join('');
+      const domain = 'qirbrats'.split('').reverse().join('') + '.com';
+      const email = `${user}@${domain}`;
+      const link = document.getElementById('contact-email') as HTMLAnchorElement;
+      link.href = `mailto:${email}`;
+      link.textContent = email;
+    </script>
+  </body>
+</html>
